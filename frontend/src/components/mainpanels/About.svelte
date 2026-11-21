@@ -3,6 +3,8 @@
     import LastFM from '../misc/About/LastFM.svelte';
     import WakatimeStats from '../misc/About/WakatimeStats.svelte';
 
+    const badgeHTML = `<a href="https://blueson.tech"><img src="http://blueson.tech/assets/images/badge.gif" width="256"></a>`
+
     const skillGroup = [
         { group: "💻 Languages", skills: [
             { name: "Lua", icon: "lua", state: "yellow" },
@@ -71,26 +73,26 @@
             <LastFM />
         </section>
     </section>
-    
+
     <section class="about">
         <span class="bigText">👤 About Me</span> <br/>
         <section>
             <span>
                 Howdy! I'm Daveberry. I'm a <b>self-taught teenager making software</b>, website, CLI tools, and more. <br/>
                 Additional hobbies include; <b>drawing</b>, <b>composing</b>, <b>working out</b>, and <b>playing video games</b>. <br/>
-                If you wish to contact me, please do so by 
+                If you wish to contact me, please do so by
                     <span class="link" onclick={() => copyText("daveberry@blueson.tech")}>Email</span> or
                     <span class="link" onclick={() => copyText("daveberrys")}>Discord</span>. <br/>
                 If you want to check on what I've contributed, check the <a class="link" href="/contributions">contributions</a> page.
             </span>
-            
+
             <span class="skills">
                 <span class="bigText">💻 Skills/Tech Stack</span>
                 <span class="mediumText">Tap/Hover Information:</span>
                 <span style="color: #008BFF;"><b>Blue</b> - Prefers this language, and codes in it.</span> <br>
                 <span style="color: #FFFF00;"><b>Yellow</b> - Codes in this language, but doesn't mainly code in it.</span> <br>
                 <span style="color: #FF0000;"><b>Red</b> - Learning on this language.</span>
-                
+
                 <section class="skillContainer">
                     {#each skillGroup as skill}
                         <span class="bigText" style="font-size: 1.5rem">{skill.group}</span>
@@ -102,7 +104,7 @@
                                         alt={skill.name}
                                         style="width: 3rem; border-radius: 10px;"
                                     />
-                                    
+
                                     <span class="name">
                                         {skill.name}
                                     </span>
@@ -114,11 +116,26 @@
             </span>
         </section>
     </section>
-    
+
     <section class="stats">
         <span class="bigText">📈 Stats</span> <br/>
         <section>
             <WakatimeStats/>
+        </section>
+    </section>
+
+    <section class="badge">
+        <span class="bigText">🪪 Badge</span> <br/>
+        <span class="mediumText"><b>Want to add my badge to your website?</b></span>
+        <span>
+            Click on the button down here! The badge is for HTML so you can put it in your website or markdown file! <br/>
+            This is usually for crediting me, or just having me in your website for special thanks or something.
+        </span>
+        <button onclick={() => copyText(badgeHTML)}>Copy Badge</button>
+
+        <section class="preview">
+            <span class="bigText">Preview</span>
+            {@html badgeHTML}
         </section>
     </section>
 </main>
@@ -173,11 +190,11 @@
                             border-radius: 10px;
                             width: fit-content;
                             transition: all 0.1s ease-in-out;
-                            
+
                             .name {
                                 font-size: 1.5rem;
                             }
-    
+
                             &:hover {
                                 scale: 1.05;
                                 border-color: var(--hoverColor);
@@ -187,7 +204,7 @@
                 }
             }
         }
-        
+
         .stats {
             section {
                 @media screen and (max-width: 768px) {
@@ -198,11 +215,50 @@
                 /*overflow-x: scroll;*/
             }
         }
+
+        .badge {
+            display: flex;
+            flex-direction: column;
+
+            .preview {
+                margin-top: 4px;
+                width: fit-content;
+                padding: 8px;
+                background-color: rgba(0, 0, 0, 0.1);
+                border: 2px solid rgba(255, 255, 255, 0.025);
+                border-radius: 8px;
+            }
+        }
     }
 
     .link {
         cursor: pointer;
         color: aqua;
         text-decoration: none;
+    }
+
+    button {
+        all: unset;
+        padding: 0.75rem 1rem;
+        background-color: var(--sidebar);
+        border: 2px solid var(--border);
+        border-radius: 8px;
+        color: #fff;
+        font-weight: bold;
+        font-size: 1rem;
+        cursor: pointer;
+        text-align: center;
+        transition: opacity 150ms ease;
+        width: fit-content;
+        transition: 100ms border-color ease-in-out;
+
+        &:hover {
+            border-color: var(--primary);
+        }
+
+        &:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
     }
 </style>
