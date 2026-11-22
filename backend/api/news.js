@@ -2,9 +2,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-function isNewsDirectory(candidate) {
+function isDirectory(candidate) {
   try {
     return fs.statSync(candidate).isDirectory();
+  } catch (error) {
+    return false;
+  }
+}
+
+function containsMarkdown(candidate) {
+  try {
+    return fs.readdirSync(candidate).some(file => file.endsWith('.md'));
   } catch (error) {
     return false;
   }
@@ -23,12 +31,15 @@ function resolveDefaultNewsDir() {
 
   if (typeof __dirname !== 'undefined') {
     candidates.push(path.join(__dirname, '..', 'news'));
+    candidates.push(path.join(__dirname, 'news'));
   }
 
-  candidates.push(path.join(process.cwd(), 'news'));
-  candidates.push(path.join(process.cwd(), 'backend', 'news'));
+  const cwd = process.cwd();
+  candidates.push(path.join(cwd, 'news'));
+  candidates.push(path.join(cwd, 'backend', 'news'));
+  candidates.push(path.join(path.dirname(cwd), 'news'));
 
-  return candidates.find(isNewsDirectory) || candidates[0];
+  return candidates.find(containsMarkdown) || candidates.find(isDirectory) || candidates[0];
 }
 
 const defaultNewsDir = resolveDefaultNewsDir();
