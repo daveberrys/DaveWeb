@@ -1,5 +1,5 @@
 <script>
-    import { onMount } from "svelte";
+    import { onMount, onDestroy } from "svelte";
     import { marked } from "marked";
 
     class NewsAPI {
@@ -123,6 +123,121 @@
         }
     }
 
+    const NEWS_QUERY_PARAM = "news";
+    const SHARE_BASE_URL = "https://blueson.tech/news";
+
+    let copyButtonLabel = "Copy";
+    let copyResetTimer = null;
+
+    function getNewsNameFromUrl() {
+        if (typeof window === "undefined") {
+            return null;
+        }
+
+        const requested = new URLSearchParams(window.location.search).get(NEWS_QUERY_PARAM);
+        return requested && requested.trim() ? requested.trim() : null;
+    }
+
+    function setNewsNameInUrl(newsName) {
+        if (typeof window === "undefined") {
+            return;
+        }
+
+        const url = new URL(window.location.href);
+
+        if (newsName) {
+            url.searchParams.set(NEWS_QUERY_PARAM, newsName);
+        } else {
+            url.searchParams.delete(NEWS_QUERY_PARAM);
+        }
+
+        // Keep Astro's history state (index/scroll positions) intact when syncing the URL.
+        window.history.replaceState(window.history.state, "", url);
+    }
+
+    function getSelectedNewsShareUrl() {
+        if (!selectedNewsName) {
+            return "";
+        }
+
+        const url = new URL(SHARE_BASE_URL);
+        url.searchParams.set(NEWS_QUERY_PARAM, selectedNewsName);
+        return url.toString();
+    }
+
+    async function copySelectedNewsLink() {
+        const shareUrl = getSelectedNewsShareUrl();
+
+        if (!shareUrl) {
+            return;
+        }
+
+        try {
+            if (navigator.clipboard && window.isSecureContext === true) {
+                await navigator.clipboard.writeText(shareUrl);
+            } else {
+                // Fallback for non-secure contexts (e.g. plain-http local dev).
+                const textarea = document.createElement("textarea");
+                textarea.value = shareUrl;
+                textarea.setAttribute("readonly", "");
+                textarea.style.position = "fixed";
+                textarea.style.opacity = "0";
+                document.body.appendChild(textarea);
+                textarea.select();
+                const copied = document.execCommand("copy");
+                textarea.remove();
+
+                if (!copied) {
+                    throw new Error("Copy command was blocked");
+                }
+            }
+
+            copyButtonLabel = "Copied!";
+        } catch (error) {
+            console.log("Exception: " + error);
+            copyButtonLabel = "Copy failed";
+        }
+
+        if (copyResetTimer !== null) {
+            clearTimeout(copyResetTimer);
+        }
+
+        copyResetTimer = setTimeout(function () {
+            copyButtonLabel = "Copy";
+        }, 1600);
+    }
+
+    function openNewsFromUrl() {
+        const requestedNewsName = getNewsNameFromUrl();
+
+        if (!requestedNewsName) {
+            return;
+        }
+
+        const normalizedRequested = requestedNewsName.toLowerCase();
+        const normalizedSelected = (selectedNewsName || "").toLowerCase();
+
+        if (normalizedRequested === normalizedSelected) {
+            return;
+        }
+
+        // Prefer the exact name from the list so casing matches and the URL gets tidied up.
+        const matchedNewsName = newsList.find(function (newsName) {
+            return newsName.toLowerCase() === normalizedRequested;
+        });
+
+        loadNews(matchedNewsName || requestedNewsName);
+    }
+
+    function handleAstroPageLoad() {
+        // The listener can briefly outlive this island during a ClientRouter swap.
+        if (typeof window === "undefined" || !window.location.pathname.replace(/\/+$/, "").endsWith("/news")) {
+            return;
+        }
+
+        openNewsFromUrl();
+    }
+
     function setFallbackNewsList() {
         newsList = [];
     }
@@ -163,6 +278,8 @@
 
             if (newsList.length === 0) {
                 statusMessage = "No news were found in the backend news folder.";
+            } else {
+                openNewsFromUrl();
             }
         }
 
@@ -171,6 +288,7 @@
 
     async function loadNews(newsName) {
         selectedNewsName = newsName;
+        setNewsNameInUrl(newsName);
         isLoadingNews = true;
         statusMessage = null;
         setLoadingContent();
@@ -207,6 +325,20 @@
 
     onMount(function () {
         refreshNewsList();
+
+        // With the Astro ClientRouter the island can hydrate before the URL is
+        // updated on an in-app navigation, so also check once the page settles.
+        window.addEventListener("astro:page-load", handleAstroPageLoad);
+    });
+
+    onDestroy(function () {
+        if (copyResetTimer !== null) {
+            clearTimeout(copyResetTimer);
+        }
+
+        if (typeof window !== "undefined") {
+            window.removeEventListener("astro:page-load", handleAstroPageLoad);
+        }
     });
 </script>
 
@@ -214,13 +346,24 @@
     <aside class="sidebar">
         <section class="sidebarHeader">
             <span class="titleText">News</span>
-            <button class="refreshButton" on:click={refreshNewsList} disabled={isLoadingNewsList === true}>
-                {#if isLoadingNewsList === true}
-                    Loading...
-                {:else}
-                    Refresh
+            <div class="headerButtons">
+                {#if selectedNewsName}
+                    <button
+                        class="copyButton"
+                        on:click={copySelectedNewsLink}
+                        title="Copy link to this news"
+                    >
+                        {copyButtonLabel}
+                    </button>
                 {/if}
-            </button>
+                <button class="refreshButton" on:click={refreshNewsList} disabled={isLoadingNewsList === true}>
+                    {#if isLoadingNewsList === true}
+                        Loading...
+                    {:else}
+                        Refresh
+                    {/if}
+                </button>
+            </div>
         </section>
 
         {#if statusMessage}
@@ -275,6 +418,13 @@
                     font-size: 1.25rem;
                 }
 
+                .headerButtons {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                }
+
+                .copyButton,
                 .refreshButton {
                     border: 2px solid var(--border);
                     border-radius: 8px;
@@ -282,6 +432,10 @@
                     color: var(--text);
                     padding: 8px 10px;
                     cursor: pointer;
+                }
+
+                .copyButton:hover {
+                    border-color: var(--primaryBorder);
                 }
 
                 .refreshButton:disabled {
