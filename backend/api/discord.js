@@ -1,64 +1,39 @@
-function getAvatarURL(user) {
-  if (!user.avatar) {
-    return null;
-  } else {
-    return `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=256`;
-  }
+const userId = '1149685116042485781';
+const offline = {
+  displayName: null,
+  username: null,
+  state: null,
+  status: 'offline',
+  avatarUrl: null,
+};
+
+function avatarUrl(user) {
+  return user.avatar
+    ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=256`
+    : null;
 }
 
 export async function GET() {
   try {
-    const response = await fetch(
-      "https://api.lanyard.rest/v1/users/1149685116042485781",
-    );
+    const response = await fetch(`https://api.lanyard.rest/v1/users/${userId}`);
+    const payload = response.ok ? await response.json() : null;
+    const presence = payload?.data;
 
-    if (!response.ok) {
-      return {
-        displayName: "null",
-        username: "null",
-        state: null,
-        status: "offline",
-        avatarUrl: null,
-      };
-    } else {
-      const data = await response.json();
-
-      if (!data || !data.success || !data.data || !data.data.discord_user) {
-        return {
-          displayName: "null",
-          username: "null",
-          state: null,
-          status: "offline",
-          avatarUrl: null,
-        };
-      } else {
-        const user = data.data.discord_user;
-        const customStatus = data.data.activities?.find(function (activity) {
-          if (activity.type === 4) {
-            return true;
-          } else {
-            return false;
-          }
-        });
-
-        return {
-          displayName: user.global_name || user.username || "null",
-          username: user.username || "null",
-          state: customStatus?.state || null,
-          status: data.data.discord_status || "offline",
-          avatarUrl: getAvatarURL(user),
-        };
-      }
+    if (!payload?.success || !presence?.discord_user) {
+      return { ...offline };
     }
-  } catch (error) {
-    console.log("Exception: " + error);
+
+    const user = presence.discord_user;
+    const customStatus = presence.activities?.find(activity => activity.type === 4);
 
     return {
-      displayName: "null",
-      username: "null",
-      state: null,
-      status: "offline",
-      avatarUrl: null,
+      displayName: user.global_name || user.username || null,
+      username: user.username || null,
+      state: customStatus?.state || null,
+      status: presence.discord_status || 'offline',
+      avatarUrl: avatarUrl(user),
     };
+  } catch {
+    return { ...offline };
   }
 }

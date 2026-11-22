@@ -1,47 +1,39 @@
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const currentDir =
-  typeof __dirname !== 'undefined'
-    ? __dirname
-    : path.dirname(fileURLToPath(import.meta.url));
+const defaultNewsDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'news');
+const dateLine = /\*{0,2}Date\*{0,2}\s*:\s*(.+?)(?:\s*<br\s*\/?\s*>)?\s*$/i;
 
-export async function fetchAll() {
-  const newsDir = path.join(currentDir, '..', 'news');
-  const files = fs.readdirSync(newsDir).filter((f) => f.endsWith('.md'));
-
-  const toNum = (s) => {
-    const cleaned = s.replace(/(\d+)(?:st|nd|rd|th)/, '$1');
-    return Date.parse(cleaned);
-  };
-
-  const articles = files.map((file) => {
-    const filePath = path.join(newsDir, file);
-    const content = fs.readFileSync(filePath, 'utf-8');
-    const lines = content.split('\n');
-    let dateStr = null;
-    for (const line of lines) {
-      const match = line.match(/\*{0,2}Date\*{0,2}\s*:\s*(.+?)(?:\s*<br\s*\/?\s*>)?\s*$/i);
-      if (match) {
-        dateStr = match[1].trim();
-        break;
-      }
-    }
-    return { file: path.basename(filePath), dateStr: dateStr || '' };
-  });
-
-  articles.sort((a, b) => toNum(b.dateStr) - toNum(a.dateStr))
-  return articles;
+function findDate(content) {
+  const line = content.split('\n').find(line => dateLine.test(line));
+  return line ? line.match(dateLine)[1].trim() : '';
 }
 
-export async function fetch(newsName) {
-  const newsDir = path.join(currentDir, '..', 'news');
-  const filePath = path.join(newsDir, `${newsName}.md`);
+function toTimestamp(dateStr) {
+  const timestamp = Date.parse(dateStr.replace(/(\d+)(?:st|nd|rd|th)/i, '$1'));
+  return Number.isNaN(timestamp) ? 0 : timestamp;
+}
 
+export async function fetchAll(newsDir = defaultNewsDir) {
+  return fs.readdirSync(newsDir)
+    .filter(file => file.endsWith('.md'))
+    .map(file => ({
+      file,
+      dateStr: findDate(fs.readFileSync(path.join(newsDir, file), 'utf8')),
+    }))
+    .sort((a, b) => toTimestamp(b.dateStr) - toTimestamp(a.dateStr));
+}
+
+export async function fetch(newsName, newsDir = defaultNewsDir) {
+  if (!newsName || path.basename(newsName) !== newsName) {
+    throw new Error('Invalid news name');
+  }
+
+  const filePath = path.join(newsDir, `${newsName}.md`);
   if (!fs.existsSync(filePath)) {
     throw new Error('News not found');
   }
 
-  return fs.readFileSync(filePath, 'utf-8');
+  return fs.readFileSync(filePath, 'utf8');
 }
