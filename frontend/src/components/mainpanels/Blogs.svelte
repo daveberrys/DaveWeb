@@ -485,6 +485,51 @@
             } :global(a:hover) {
                 text-decoration: underline;
             }
+
+            :global(table) {
+                width: 100%;
+                margin: 16px 0;
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                border-radius: 8px;
+                border-collapse: separate;
+                border-spacing: 0;
+                overflow: hidden;
+                background-color: var(--sidebar);
+                font-size: 0.9em;
+            }
+
+            :global(th),
+            :global(td) {
+                padding: 10px 12px;
+                text-align: left;
+                vertical-align: top;
+                border-right: 1px solid rgba(255, 255, 255, 0.08);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            :global(th:last-child),
+            :global(td:last-child) {
+                border-right: none;
+            }
+
+            :global(tbody tr:last-child td) {
+                border-bottom: none;
+            }
+
+            :global(th) {
+                background-color: rgba(0, 139, 255, 0.12);
+                color: var(--text);
+                font-weight: bold;
+                white-space: nowrap;
+            }
+
+            :global(tbody tr:nth-child(even)) {
+                background-color: rgba(255, 255, 255, 0.025);
+            }
+
+            :global(tbody tr:hover) {
+                background-color: rgba(0, 139, 255, 0.08);
+            }
         }
     }
 
