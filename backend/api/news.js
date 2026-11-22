@@ -2,7 +2,36 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const defaultNewsDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'news');
+function isNewsDirectory(candidate) {
+  try {
+    return fs.statSync(candidate).isDirectory();
+  } catch (error) {
+    return false;
+  }
+}
+
+function resolveDefaultNewsDir() {
+  const candidates = [];
+
+  if (typeof import.meta !== 'undefined' && import.meta.url) {
+    try {
+      candidates.push(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'news'));
+    } catch (error) {
+      // not a file URL (e.g. bundled code) - try the other candidates.
+    }
+  }
+
+  if (typeof __dirname !== 'undefined') {
+    candidates.push(path.join(__dirname, '..', 'news'));
+  }
+
+  candidates.push(path.join(process.cwd(), 'news'));
+  candidates.push(path.join(process.cwd(), 'backend', 'news'));
+
+  return candidates.find(isNewsDirectory) || candidates[0];
+}
+
+const defaultNewsDir = resolveDefaultNewsDir();
 const dateLine = /\*{0,2}Date\*{0,2}\s*:\s*(.+?)(?:\s*<br\s*\/?\s*>)?\s*$/i;
 
 function findDate(content) {
