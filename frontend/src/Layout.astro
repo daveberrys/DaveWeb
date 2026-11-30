@@ -13,13 +13,6 @@ const description = "Website contains Daveberry's portfolio and projects. Check 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=0.85" />
     <link rel="icon" href="/assets/images/Daveberry%20Wave.png" />
-    <link
-        rel="preload"
-        href="/assets/fonts/JetBrainsMono-Regular.ttf"
-        as="font"
-        type="font/ttf"
-        crossorigin
-    />
     <title>Dave's Webby</title>
     <meta property="og:site_name" content="Dave's Webby" />
     <meta name="description" content={description} />
@@ -60,6 +53,7 @@ const description = "Website contains Daveberry's portfolio and projects. Check 
 <ClientRouter />
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fredoka:wdth,wght@125,300..700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
 
 :root {
     --background: rgba(20, 20, 20, 1);
@@ -71,11 +65,6 @@ const description = "Website contains Daveberry's portfolio and projects. Check 
     --primaryBorder: rgba(0, 119, 235, 1);
     --secondary: rgba(0, 99, 215, 1);
     --misc: rgba(100, 100, 100, 1);
-}
-
-@font-face {
-    font-family: jetbrains;
-    src: url('/assets/fonts/JetBrainsMono-Regular.ttf');
 }
 
 html, body {
@@ -92,7 +81,6 @@ html, body {
     height: 100dvh;
     background: var(--background);
     color: var(--text);
-    font-family: jetbrains !important;
     box-sizing: border-box;
     overflow-y: hidden;
     
@@ -124,6 +112,14 @@ html, body {
 } :global(.smallText) {
     display: flex;
     font-size: 0.8rem;
+}
+
+:global(*) {
+    font-family: "DM Sans", sans-serif;
+} :global(pre), :global(code) {
+    font-family: "JetBrains Mono" monospace;
+} :global(h1), :global(h2), :global(h3), :global(h4), :global(h5), :global(h6), :global(.bigText) {
+    font-family: "Fredoka", sans-serif;
 }
 
 .whatsNew {
