@@ -4,9 +4,12 @@
     class Github { constructor(url, desc) { this.url = url; this.desc = desc; this.plat = "github"; } }
     class Codeberg { constructor(url, desc) { this.url = url; this.desc = desc; this.plat = "codeberg"; } }
     class NotOS { constructor(url, desc) { this.url = url; this.desc = desc; this.plat = "notos"; } }
+    class BerryForge { constructor(url, desc) { this.url = url; this.desc = desc; this.plat = "berryforge"; } }
 
     const favouriteProjects = [
         new Github("Team-SolarEngine/solar-lanucher", "A FNF Launcher made with Tauri, Svelte, and BeerCSS. Intergraded with GameBanana."),
+        new Github("Team-SolarEngine/solarlandroid", "A FNF Launcher made with Tauri, Svelte, and BeerCSS. Intergraded with GameBanana."),
+        new Github("daveberrys/Guh", "Too cool to use GitHub Desktop but stupid to not know how to use Git CLI? This is for you."),
     ]
 
     const githubOrganization = [
@@ -16,19 +19,10 @@
     ]
 
     const githubProjects = [
-        new Github("Creativity-Archived/Creativity-Archived", "A place to share games, software, and many other creative content that you desire."),
-        new Github("PinpointTools/VLC.UTILS", "Share your current playing in VLC to LastFM to scrobble, and show off to your friends using Discord RPC."),
-        new Github("PinpointTools/SendYourFiles-RW", "A way to share your files to different providers."),
-        new Github("daveberrys/LitV", "A `uv` inspired tool made with Rust. A python helper if you will."),
-        new Github("daveberrys/HostRN", "A simple and fast way to host your services without docker."),
-        new Github("daveberrys/ThisCordRPC", "A simple Discord RPC client with presets, and many others to come."),
-        new Github("daveberrys/Guh", "Too cool to use GitHub Desktop but stupid to not know how to use Git CLI? This is for you."),
-        new Codeberg("dvs/dvs-interactive-cli-rs", "A simple interactive CLI made in Rust."),
-        new Codeberg("dvs/MakeMeYourDotFiles", "Create and share your dotfiles without needing the other person to download a extra package."),
-        new Codeberg("dvs/ShowMyNiriRPC", "Shows your niri workspace, what monitor is focused on, and what window you're currently focused on."),
+        new Codeberg("dvs/Whispy", "Tired of typing? This is your new best friend. Filter filler words unlike any other STT tools."),
         new Codeberg("dvs/LLM-AutoDocs", "A tool to automatically generate documentation for your LLM models."),
-        new Codeberg("dvs/Whispy", "Tired of typing? This is your new best friend."),
-        new Github("daveberrys/AppShortsies", "Another way to start your apps without the need to go deep in your folders."),
+        new Codeberg("dvs/MakeMeYourDotFiles", "Create and share your dotfiles without needing the other person to download a extra package."),
+        new Codeberg("dvs/dvs-interactive-cli-rs", "A simple interactive CLI made in Rust."),
     ]
 
     const obsoleteProjects = [
@@ -39,6 +33,14 @@
         new Github("daveberrys/EWgent", "A tool to write a prompt before you send it to your preferred LLM."),
         new NotOS("on-party.org", "Party is a static-page hosting website offering a free web hosting service. Still work in progress."),
         new Github("PinpointTools/SendYourFiles", "A way to share your files to different providers. Desktop version, now archived."),
+        new Codeberg("dvs/ShowMyNiriRPC", "Shows your niri workspace, what monitor is focused on, and what window you're currently focused on."),
+        new Github("daveberrys/ThisCordRPC", "A simple Discord RPC client with presets, and many others to come."),
+        new Github("daveberrys/HostRN", "A simple and fast way to host your services without docker."),
+        new Github("daveberrys/AppShortsies", "Another way to start your apps without the need to go deep in your folders."),
+        new Github("Creativity-Archived/Creativity-Archived", "A place to share games, software, and many other creative content that you desire."),
+        new Github("PinpointTools/VLC.UTILS", "Share your current playing in VLC to LastFM to scrobble, and show off to your friends using Discord RPC."),
+        new Github("PinpointTools/SendYourFiles-RW", "A way to share your files to different providers."),
+        new Github("daveberrys/LitV", "A `uv` inspired tool made with Rust. A python helper if you will."),
     ]
     
     function makeRows(linkList) {
@@ -76,6 +78,7 @@
     </section>
 
     <span class="bigText" style="margin-top: 30px;">✨ Favourites ✨</span>
+    <span>My favourite out of all the projects I've made.</span>
     {#each favourite as row}
         <section class="contributions">
             {#each row as link}
@@ -91,6 +94,7 @@
     {/each}
 
     <span class="bigText" style="margin-top: 30px;">👥 Organizations 👥</span>
+    <span>The team that I've joined along!</span>
     {#each organization as row}
         <section class="contributions">
             {#each row as link}
@@ -106,6 +110,7 @@
     {/each}
 
     <span class="bigText" style="margin-top: 30px;">📁 Projects 📁</span>
+    <span>My current ongoing projects. Check it out!</span>
     {#each projects as row}
         <section class="contributions">
             {#each row as link}
@@ -120,7 +125,8 @@
         </section>
     {/each}
 
-    <span class="bigText" style="margin-top: 30px;">🪦 Obsolete Projects 🪦</span>
+    <span class="bigText" style="margin-top: 30px;">🪦 Obsolete 🪦</span>
+    <span>Deemed as I've stopped working on it, or it's just too old. Sometimes I'll just pick it up again.</span>
     {#each obsolete as row}
         <section class="contributions">
             {#each row as link}
@@ -129,6 +135,7 @@
                         url={link.url}
                         desc={link.desc}
                         plat={link.plat}
+                        dontfetch={true}
                     />
                 </div>
             {/each}
@@ -142,6 +149,10 @@
         flex-direction: column;
         align-items: center;
         gap: 1rem;
+
+        .bigText {
+            text-align: center;
+        }
         
         .header {
             display: flex;

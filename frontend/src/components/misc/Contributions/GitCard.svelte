@@ -4,6 +4,7 @@
     export let url = "";
     export let desc = "";
     export let plat = "github";
+    export let dontfetch = false;
 
     let gitData = null;
     let errorMessage = null;
@@ -23,7 +24,12 @@
             baseUrl: "",
             apiEndpoint: "",
             label: "Not Open Source",
-        }
+        },
+        berryforge: {
+            baseUrl: "https://git.blueson.tech",
+            apiEndpoint: "codeberg",
+            label: "BerryForge",
+        },
     };
 
     function getLink() {
@@ -56,14 +62,12 @@
     }
 
     async function loadGitData() {
-        if (!url) {
-            errorMessage = `${platformInfo[plat].label} URL not set.`;
+        if (!url)
+            return errorMessage = `${platformInfo[plat].label} URL not set.`;
+        if (!platformInfo[plat].apiEndpoint)
             return;
-        }
-
-        if (!platformInfo[plat].apiEndpoint) {
+        if (dontfetch)
             return;
-        }
 
         try {
             const response = await fetch(`${import.meta.env.PUBLIC_SERVER}/api/${platformInfo[plat].apiEndpoint}?url=${encodeURIComponent(url)}`);
@@ -106,6 +110,8 @@
     {:else}
         {#if plat === "notos"}
             <span class="loadingText" style="color: var(--primary);">{getLink()}</span>
+        {:else if dontfetch}
+            <!-- then don't load? -->
         {:else}
             <span class="loadingText">Loading {platformInfo[plat].label}...</span>
         {/if}
