@@ -83,7 +83,7 @@
 			<p class={`statusText ${getStatusClass()}`}>{status}</p>
 		</div>
 	{:else}
-		<p class="statusText">Loading Last.fm...</p>
+		<p class="statusText">Loading FM Status...</p>
 	{/if}
 </div>
 
