@@ -1,7 +1,7 @@
 <script>
     import { onMount } from 'svelte';
 
-    const defaultAlbumArt = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREGyit_KIWx5jTbFAJNgvc8fn7QwVxq0sfYQ&s';
+    const defaultAlbumArt = '/assets/images/preview.jpg';
 
     let albumArt = null;
     let song = null;
@@ -24,42 +24,47 @@
     }
 
     function setFallbackState() {
-        status = 'Last.fm is unavailable right now.';
+        status = 'FM Status is unavailable right now.';
         song = 'Could not fetch song.';
         artist = 'Could not fetch artist.';
         albumArt = defaultAlbumArt;
     }
 
-    async function loadLastFM() {
-        try {
-            const response = await fetch(`${import.meta.env.PUBLIC_SERVER}/api/lastfm`);
-            const data = await response.json();
+    async function loadFMStatus() {
+        const res = await fetch("https://sonosphere.fm/1/user/dvs/playing-now")
+            .catch((e) => {
+                console.error(e);
+                return setFallbackState();
+            });
+        const dat = await res.json()
 
-            if (!response.ok || !data) {
-                setFallbackState();
-                return;
-            } else {
-                song = data.song || 'null';
-                artist = data.artist || 'null';
-                albumArt = data.albumArt || defaultAlbumArt;
+        if (dat["payload"]["playing_now"] == true) {
+            status = 'Currently playing';
+            song = dat["payload"]["listens"][0]["track_metadata"]["track_name"]
+            artist = dat["payload"]["listens"][0]["track_metadata"]["artist_name"]
+            albumArt = 'https://github.com/sonosphere-fm.png'
+        } else {
+            const lis_res = await fetch("https://sonosphere.fm/1/user/dvs/listens")
+                .catch((e) => {
+                    console.error(e);
+                    return setFallbackState();
+                });
+            const lis_dat = await lis_res.json()
 
-                if (data.isPlaying === true) {
-                    status = 'Currently playing';
-                } else {
-                    status = 'Last played';
-                }
-            }
-        } catch (error) {
-            console.log('Exception: ' + error);
-            setFallbackState();
+            status = 'Last played';
+            song = lis_dat["payload"]["listens"][0]["track_metadata"]["track_name"]
+            artist = lis_dat["payload"]["listens"][0]["track_metadata"]["artist_name"]
+            albumArt = 'https://github.com/sonosphere-fm.png'
         }
+
+        console.log(`FM Status: ${status}, Song: ${song}, Artist: ${artist}`);
     }
 
     onMount(function () {
-        loadLastFM();
+        loadFMStatus();
 
         const intervalId = setInterval(function () {
-            loadLastFM();
+            loadFMStatus();
         }, 15000);
 
         return function () {
@@ -69,7 +74,7 @@
 </script>
 
 <div class="lastfmBanner">
-	{#if song && artist && albumArt && status}
+	{#if song && artist && status}
 		<img class="albumArt" src={albumArt} alt="Album art" width="64" height="64" />
 
 		<div class="textSection">

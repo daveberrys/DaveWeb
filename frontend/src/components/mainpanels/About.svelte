@@ -1,6 +1,6 @@
 <script>
     import Discord from '../misc/About/Discord.svelte';
-    import LastFM from '../misc/About/LastFM.svelte';
+    import FMStatus from '../misc/About/FMStatus.svelte'
     import WakatimeStats from '../misc/About/WakatimeStats.svelte';
 
     const badgeHTML = `<a href="https://blueson.tech"><img src="http://blueson.tech/assets/images/badge.gif" width="256"></a>`
@@ -70,7 +70,7 @@
         <span class="bigText">🌐 Status</span>
         <section>
             <Discord />
-            <LastFM />
+            <FMStatus />
         </section>
     </section>
 

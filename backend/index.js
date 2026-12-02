@@ -16,7 +16,6 @@ import * as codebergAPI from './api/codebergAPI.js';
 import * as discord from './api/discord.js';
 import * as githubAPI from './api/githubAPI.js';
 import * as commissions from './api/commissions.js';
-import * as lastfm from './api/lastfm.js';
 import * as news from './api/news.js';
 
 app.get('/', (req, res) => {
@@ -37,12 +36,6 @@ app.get('/api/github', (req, res) => {
 
 app.get('/api/codeberg', (req, res) => {
   codebergAPI.GET(req)
-    .then(data => res.json(data))
-    .catch(err => res.status(500).json({ error: err.message }));
-})
-
-app.get('/api/lastfm', (req, res) => {
-  lastfm.GET()
     .then(data => res.json(data))
     .catch(err => res.status(500).json({ error: err.message }));
 })
