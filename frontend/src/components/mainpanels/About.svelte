@@ -78,7 +78,7 @@
         <span class="bigText">👤 About Me</span> <br/>
         <section>
             <span>
-                Howdy! I'm Daveberry. I'm a <b>self-taught teenager making software</b>, website, CLI tools, and more. <br/>
+                Howdy! I'm Daveberry. I'm a <b>self-taught teenager</b> making software, website, CLI tools, AI, and more. <br/>
                 Additional hobbies include; <b>drawing</b>, <b>composing</b>, <b>working out</b>, and <b>playing video games</b>. <br/>
                 If you wish to contact me, please do so by
                     <span class="link" onclick={() => copyText("daveberry@blueson.tech")}>Email</span> or

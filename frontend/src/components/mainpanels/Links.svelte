@@ -11,7 +11,6 @@
       new Link("BerryForge", "https://git.blueson.tech", "This is my own git instance! Hosted myself using my crappy server. But it works well!"),
       new Link("Github", "https://github.com/daveberrys", "You'll only find me mirroring my repositories, or coding in my other projects such as Solar FNF Team."),  
       new Link("Twitter", "https://twitter.com/thedevdoggo", "Most of my active posts are right here! I'm actually somewhat active (lol)"),
-      new Link("Codeberg", "https://codeberg.org/dvs", "I don't use Codeberg anymore, but I used it for a second option if github was terrible."),
       new Link("Discord", "https://discord.gg/S5jTpsq8Js", "This is my discord server! I'm very active in discord since all my friends are here. Discord is \"daveberrys\""),
       new Link("Bluesky", "https://bsky.app/profile/codedave.pages.dev", "Not really active here, but I guess I exist here."),
       new Link("Youtube", "https://youtube.com/@daveberrys", "I don't post as much, since I don't have any ideas, but I'm trying."),

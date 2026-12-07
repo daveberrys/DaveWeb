@@ -12,7 +12,7 @@ app.use((req, res, next) => {
   next()
 })
 
-import * as codebergAPI from './api/codebergAPI.js';
+import * as berryforgeAPI from './api/berryforgeAPI.js';
 import * as discord from './api/discord.js';
 import * as githubAPI from './api/githubAPI.js';
 import * as commissions from './api/commissions.js';
@@ -34,8 +34,8 @@ app.get('/api/github', (req, res) => {
     .catch(err => res.status(500).json({ error: err.message }));
 })
 
-app.get('/api/codeberg', (req, res) => {
-  codebergAPI.GET(req)
+app.get('/api/berryforge', (req, res) => {
+  berryforgeAPI.GET(req)
     .then(data => res.json(data))
     .catch(err => res.status(500).json({ error: err.message }));
 })

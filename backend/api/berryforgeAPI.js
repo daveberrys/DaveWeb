@@ -1,18 +1,18 @@
-const apiBase = 'https://codeberg.org/api/v1';
+const apiBase = 'https://git.blueson.tech/api/v1';
 
 function buildHeader() {
   return {
-    'Authorization': `token ${process.env.CODEBERG_API}`,
+    'Authorization': `token ${process.env.BERRYFORGE_API}`,
     'Accept': 'application/json',
     'User-Agent': 'daveberrys',
-  };
+  }
 }
 
 async function fetchStats(path, isRepo) {
-  const url = `${apiBase}/${isRepo ? 'repos' : 'orgs'}/${path}`;
+  const url = `${apiBase}/${isRepo ? 'repos' : 'users'}/${path}`;
   const response = await fetch(url, { headers: buildHeader() });
 
-  if (!response.ok) throw new Error(`Codeberg API Error: ${response.status}`);
+  if (!response.ok) throw new Error(`BerryForge API Error: ${response.status}`);
 
   const data = await response.json();
   if (isRepo) {
@@ -28,7 +28,7 @@ async function fetchStats(path, isRepo) {
   return {
     followers: data.followers_count || 0,
     repos: repos.length,
-    type: 'organization',
+    type: 'profile',
   };
 }
 

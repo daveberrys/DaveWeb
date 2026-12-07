@@ -15,11 +15,6 @@
             apiEndpoint: "github",
             label: "GitHub",
         },
-        codeberg: {
-            baseUrl: "https://codeberg.org",
-            apiEndpoint: "codeberg",
-            label: "Codeberg",
-        },
         notos: {
             baseUrl: "",
             apiEndpoint: "",
@@ -27,7 +22,7 @@
         },
         berryforge: {
             baseUrl: "https://git.blueson.tech",
-            apiEndpoint: "codeberg",
+            apiEndpoint: "berryforge",
             label: "BerryForge",
         },
     };
@@ -40,18 +35,15 @@
 
     function getType() {
         if (plat === "notos") return "Project";
-        if (url.includes("/")) {
-            return "Repository";
-        } else {
-            return "Organization";
-        }
+        if (url.includes("/")) return "Repository";
+        return plat === "berryforge" ? "Profile" : "Organization";
     }
 
     function getStats() {
         if (!gitData) return [];
 
         const stats = [];
-        if (gitData.type === "organization") {
+        if (gitData.type === "organization" || gitData.type === "profile") {
             if (gitData.followers != null) stats.push(`${gitData.followers} followers`);
             if (gitData.repos != null) stats.push(`${gitData.repos} repos`);
         } else {

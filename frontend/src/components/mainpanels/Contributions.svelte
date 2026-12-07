@@ -2,7 +2,6 @@
     import GitCard from '../misc/Contributions/GitCard.svelte';
     
     class Github { constructor(url, desc) { this.url = url; this.desc = desc; this.plat = "github"; } }
-    class Codeberg { constructor(url, desc) { this.url = url; this.desc = desc; this.plat = "codeberg"; } }
     class NotOS { constructor(url, desc) { this.url = url; this.desc = desc; this.plat = "notos"; } }
     class BerryForge { constructor(url, desc) { this.url = url; this.desc = desc; this.plat = "berryforge"; } }
 
@@ -19,10 +18,10 @@
     ]
 
     const githubProjects = [
-        new Codeberg("dvs/Whispy", "Tired of typing? This is your new best friend. Filter filler words unlike any other STT tools."),
-        new Codeberg("dvs/LLM-AutoDocs", "A tool to automatically generate documentation for your LLM models."),
-        new Codeberg("dvs/MakeMeYourDotFiles", "Create and share your dotfiles without needing the other person to download a extra package."),
-        new Codeberg("dvs/dvs-interactive-cli-rs", "A simple interactive CLI made in Rust."),
+        new BerryForge("daveberry/whispy", "Tired of typing? This is your new best friend. Filter filler words unlike any other STT tools."),
+        new BerryForge("daveberry/LLM-AutoDocs", "A tool to automatically generate documentation for your LLM models."),
+        new BerryForge("daveberry/MakeMeYourDotFiles", "Create and share your dotfiles without needing the other person to download a extra package."),
+        new BerryForge("daveberry/dvs-interactive-cli-rs", "A simple interactive CLI made in Rust."),
     ]
 
     const obsoleteProjects = [
@@ -33,7 +32,7 @@
         new Github("daveberrys/EWgent", "A tool to write a prompt before you send it to your preferred LLM."),
         new NotOS("on-party.org", "Party is a static-page hosting website offering a free web hosting service. Still work in progress."),
         new Github("PinpointTools/SendYourFiles", "A way to share your files to different providers. Desktop version, now archived."),
-        new Codeberg("dvs/ShowMyNiriRPC", "Shows your niri workspace, what monitor is focused on, and what window you're currently focused on."),
+        new BerryForge("daveberry/ShowMyNiriRPC", "Shows your niri workspace, what monitor is focused on, and what window you're currently focused on."),
         new Github("daveberrys/ThisCordRPC", "A simple Discord RPC client with presets, and many others to come."),
         new Github("daveberrys/HostRN", "A simple and fast way to host your services without docker."),
         new Github("daveberrys/AppShortsies", "Another way to start your apps without the need to go deep in your folders."),
