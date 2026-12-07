@@ -35,6 +35,7 @@
     let error = false;
     let errMSG = null;
     let wakatimeData = null;
+    let totalWidth = 0;
     let increment = 0;
     
     async function main() {
@@ -46,10 +47,16 @@
           name: lang.name,
           text: lang.text,
           color: lang.color,
-          percentage: lang.percent,
+          percent: lang.percent,
         })).filter(lang => !ignoredLanguages.includes(lang.name))
         
-        wakatimeData = topLanguages;
+        const shares = topLanguages.map(lang => lang.percent + 0.25);
+        const visibleTotal = shares.reduce((sum, share) => sum + share, 0);
+        wakatimeData = topLanguages.map((lang, i) => ({
+          ...lang,
+          percentage: visibleTotal ? (shares[i] / visibleTotal) * 100 : 0,
+        }));
+        totalWidth = Math.min(100, visibleTotal);
       } catch(err) {
         loading = false;
         error = true;
@@ -67,9 +74,9 @@
 <main>
     <span class="bigText">Top Languages</span>
     <span style="color: rgba(255, 255, 255, 0.5)">A few of the languages are excluded from this list.</span>
-    <section class="percentageRow">
+    <section class="percentageRow" style="width: {totalWidth}%;">
         {#each wakatimeData as lang}
-            <div class="percentage" style="background-color: {lang.color}; width: {lang.percentage + 0.25}%;"></div>
+            <div class="percentage" style="background-color: {lang.color}; width: {lang.percentage}%;"></div>
         {/each}
     </section>
     
@@ -119,18 +126,14 @@
         .percentageRow {
             display: flex;
             flex-direction: row;
-            width: 100%;
             gap: 0;
             margin-bottom: 5px;
+            border-radius: 8px;
+            overflow: hidden;
             
             .percentage {
                 height: 10px;
-
-                &:first-child {
-                    border-radius: 5px 0 0 5px;
-                } &:last-child {
-                    border-radius: 0 5px 5px 0;
-                }
+                flex-shrink: 0;
             }
         }
     }

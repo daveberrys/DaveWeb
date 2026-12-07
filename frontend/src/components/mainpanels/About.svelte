@@ -12,8 +12,8 @@
             { name: "Haxe", icon: "haxe", state: "yellow" },
             { name: "Python", icon: "python", state: "blue" },
             { name: "Rust", icon: "rust", state: "blue" },
-            { name: "Go", icon: "go", state: "blue" },
-            { name: "JavaScript", icon: "js", state: "yellow" },
+            { name: "Go", icon: "go", state: "yellow" },
+            { name: "JavaScript", icon: "js", state: "blue" },
             { name: "TypeScript", icon: "ts", state: "blue" },
             { name: "Bash", icon: "bash", state: "yellow" },
             { name: "Java", icon: "java", state: "red" }
@@ -27,8 +27,7 @@
             { name: "Vue", icon: "vue", state: "yellow"},
             { name: "BeerCSS", icon: "https://www.beercss.com/favicon.png", state: "blue" },
             { name: "egui", icon: "https://www.egui.rs/favicon.ico", state: "yellow"},
-            { name: "Dioxus", icon: "https://dioxuslabs.com/assets/multiplatform-light-dxh268acab15bf5e190.svg", state: "blue"},
-            { name: "BUI: Blender's UI", icon: "https://bui.preetham.top/logo.png", state: "blue"},
+            { name: "Dioxus", icon: "https://dioxuslabs.com/assets/multiplatform-light-dxh268acab15bf5e190.svg", state: "yellow"},
         ]},
 
         { group: "Backend & Tools", icon: Server, skills: [
