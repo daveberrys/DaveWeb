@@ -2,11 +2,12 @@
     import Discord from '../misc/About/Discord.svelte';
     import FMStatus from '../misc/About/FMStatus.svelte'
     import WakatimeStats from '../misc/About/WakatimeStats.svelte';
+    import { ChartLine, Code, Globe, IdCard, Package, Server, User } from '@lucide/svelte';
 
     const badgeHTML = `<a href="https://blueson.tech"><img src="http://blueson.tech/assets/images/badge.gif" width="256"></a>`
 
     const skillGroup = [
-        { group: "💻 Languages", skills: [
+        { group: "Languages", icon: Code, skills: [
             { name: "Lua", icon: "lua", state: "yellow" },
             { name: "Haxe", icon: "haxe", state: "yellow" },
             { name: "Python", icon: "python", state: "blue" },
@@ -18,7 +19,7 @@
             { name: "Java", icon: "java", state: "red" }
         ]},
 
-        { group: "📦 Frontend Frameworks & UI Components", skills: [
+        { group: "Frontend Frameworks & UI Components", icon: Package, skills: [
             { name: "Svelte", icon: "svelte", state: "blue" },
             { name: "SolidJS", icon: "solidjs", state: "yellow" },
             { name: "Astro", icon: "astro", state: "blue" },
@@ -30,7 +31,7 @@
             { name: "BUI: Blender's UI", icon: "https://bui.preetham.top/logo.png", state: "blue"},
         ]},
 
-        { group: "🖥️ Backend & Tools", skills: [
+        { group: "Backend & Tools", icon: Server, skills: [
             { name: "Express", icon: "express", state: "yellow" },
             { name: "SvelteKit", icon: "svelte", state: "blue" },
             { name: "Flask", icon: "flask", state: "yellow" },
@@ -67,7 +68,7 @@
 
 <main>
     <section class="showoff">
-        <span class="bigText">🌐 Status</span>
+        <span class="bigText"><Globe size="1em" style="vertical-align: middle;" /> Status</span>
         <section>
             <Discord />
             <FMStatus />
@@ -75,7 +76,7 @@
     </section>
 
     <section class="about">
-        <span class="bigText">👤 About Me</span> <br/>
+        <span class="bigText"><User size="1em" style="vertical-align: middle;" /> About Me</span> <br/>
         <section>
             <span>
                 Howdy! I'm Daveberry. I'm a <b>self-taught teenager</b> making software, website, CLI tools, AI, and more. <br/>
@@ -87,7 +88,7 @@
             </span>
 
             <span class="skills">
-                <span class="bigText">💻 Skills/Tech Stack</span>
+                <span class="bigText"><Code size="1em" style="vertical-align: middle;" /> Skills/Tech Stack</span>
                 <span class="mediumText">Tap/Hover Information:</span>
                 <span style="color: #008BFF;"><b>Blue</b> - Prefers this language, and codes in it.</span> <br>
                 <span style="color: #FFFF00;"><b>Yellow</b> - Codes in this language, but doesn't mainly code in it.</span> <br>
@@ -95,7 +96,11 @@
 
                 <section class="skillContainer">
                     {#each skillGroup as skill}
-                        <span class="bigText" style="font-size: 1.5rem">{skill.group}</span>
+                        {@const GroupIcon = skill.icon}
+                        <span class="bigText" style="font-size: 1.5rem">
+                            <GroupIcon size="1em" style="vertical-align: middle;" />
+                            {skill.group}
+                        </span>
                         <div class="skillGroup">
                             {#each skill.skills as skill}
                                 <div class="skillItem" style="--hoverColor: {getIconState(skill.state)};">
@@ -118,14 +123,14 @@
     </section>
 
     <section class="stats">
-        <span class="bigText">📈 Stats</span> <br/>
+        <span class="bigText"><ChartLine size="1em" style="vertical-align: middle;" /> Stats</span> <br/>
         <section>
             <WakatimeStats/>
         </section>
     </section>
 
     <section class="badge">
-        <span class="bigText">🪪 Badge</span> <br/>
+        <span class="bigText"><IdCard size="1em" style="vertical-align: middle;" /> Badge</span> <br/>
         <span class="mediumText"><b>Want to add my badge to your website?</b></span>
         <span>
             Click on the button down here! The badge is for HTML so you can put it in your website or markdown file! <br/>

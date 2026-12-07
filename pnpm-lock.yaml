@@ -28,6 +28,9 @@ importers:
       '@astrojs/svelte':
         specifier: ^8.0.4
         version: 8.1.1(astro@6.3.7(rollup@4.60.4))(svelte@5.55.9)(typescript@5.9.3)
+      '@lucide/svelte':
+        specifier: ^1.88.0
+        version: 1.88.0(svelte@5.55.9)
       astro:
         specifier: ^6.1.5
         version: 6.3.7(rollup@4.60.4)
@@ -421,6 +424,11 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
+
+  '@lucide/svelte@1.88.0':
+    resolution: {integrity: sha512-Qk8ryAov44f/WUUc1JHHdglzq13xzlI9yeqbsxCsOQ2Q3w5JrjXLLbI24CI9RLoLIIOhaG9T51sC0rc2AZUQOg==}
+    peerDependencies:
+      svelte: ^5
 
   '@oslojs/encoding@1.1.0':
     resolution: {integrity: sha512-70wQhgYmndg4GCPxPPxPGevRKqTIJ2Nh4OkiMWmDAVYsTQ+Ta7Sq+rPevXyXGdzr30/qZBnyOalCszoMxlyldQ==}
@@ -2110,6 +2118,10 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
+
+  '@lucide/svelte@1.88.0(svelte@5.55.9)':
+    dependencies:
+      svelte: 5.55.9
 
   '@oslojs/encoding@1.1.0': {}
 

@@ -1,4 +1,6 @@
 <script>
+    import { Link as LinkIcon } from '@lucide/svelte';
+
     class Link {
         constructor(title, url, desc) {
             this.title = title;
@@ -53,7 +55,7 @@
 
 <main>
     <section class="header">
-        <span class="bigText">🔨 My Links!</span>
+        <span class="bigText"><LinkIcon size="1em" style="vertical-align: middle;" /> My Links!</span>
         <span>Go ahead and follow where I am!</span>
     </section>
 

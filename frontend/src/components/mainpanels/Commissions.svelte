@@ -1,4 +1,6 @@
 <script>
+    import { Wrench } from '@lucide/svelte';
+
     let selected = $state({});
     let extraInfo = $state("");
     let contact = $state("");
@@ -109,7 +111,7 @@
 
 <main>
     <div class="center">
-        <h1>🔧 Commissions</h1>
+        <h1><Wrench size="1em" style="vertical-align: middle;" /> Commissions</h1>
         <span>
             <b>I am now available for commissions</b>!
             Select what you want below, <br/>

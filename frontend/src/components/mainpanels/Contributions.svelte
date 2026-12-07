@@ -1,5 +1,6 @@
 <script>
     import GitCard from '../misc/Contributions/GitCard.svelte';
+    import { Archive, Folder, Hammer, Sparkles, Users } from '@lucide/svelte';
     
     class Github { constructor(url, desc) { this.url = url; this.desc = desc; this.plat = "github"; } }
     class NotOS { constructor(url, desc) { this.url = url; this.desc = desc; this.plat = "notos"; } }
@@ -72,11 +73,11 @@
 
 <main>
     <section class="header">
-        <span class="bigText">🔨 My Contributions!</span>
+        <span class="bigText"><Hammer size="1em" style="vertical-align: middle;" /> My Contributions!</span>
         <span>Take a look at the stuff I contributed.</span>
     </section>
 
-    <span class="bigText" style="margin-top: 30px;">✨ Favourites ✨</span>
+    <span class="bigText" style="margin-top: 30px;"><Sparkles size="1em" style="vertical-align: middle;" /> Favourites</span>
     <span>My favourite out of all the projects I've made.</span>
     {#each favourite as row}
         <section class="contributions">
@@ -92,7 +93,7 @@
         </section>
     {/each}
 
-    <span class="bigText" style="margin-top: 30px;">👥 Organizations 👥</span>
+    <span class="bigText" style="margin-top: 30px;"><Users size="1em" style="vertical-align: middle;" /> Organizations</span>
     <span>The team that I've joined along!</span>
     {#each organization as row}
         <section class="contributions">
@@ -108,7 +109,7 @@
         </section>
     {/each}
 
-    <span class="bigText" style="margin-top: 30px;">📁 Projects 📁</span>
+    <span class="bigText" style="margin-top: 30px;"><Folder size="1em" style="vertical-align: middle;" /> Projects</span>
     <span>My current ongoing projects. Check it out!</span>
     {#each projects as row}
         <section class="contributions">
@@ -124,7 +125,7 @@
         </section>
     {/each}
 
-    <span class="bigText" style="margin-top: 30px;">🪦 Obsolete 🪦</span>
+    <span class="bigText" style="margin-top: 30px;"><Archive size="1em" style="vertical-align: middle;" /> Obsolete</span>
     <span>Deemed as I've stopped working on it, or it's just too old. Sometimes I'll just pick it up again.</span>
     {#each obsolete as row}
         <section class="contributions">

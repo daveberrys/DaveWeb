@@ -1,4 +1,5 @@
 <script>
+    import { Newspaper } from "@lucide/svelte";
     import { onMount } from "svelte";
 
     let twitterData = $state([])
@@ -67,7 +68,7 @@
 
 <main>
     <div class="header">
-        <span class="bigText">📰 Recent Updates</span>
+        <span class="bigText"><Newspaper size="1em" style="vertical-align: middle;" /> Recent Updates</span>
         <span>Recent updates following me! Such as my Youtube!</span>
         <span class="smallText" style="opacity: 0.5;">(Hint, double clicking the active one opens a new tab to that social!)</span>
     </div>

@@ -6,9 +6,13 @@ here's how to use this page and how to commit
     [date] being the current time. eg; "what's new - 5th August 2026"
 -->
 
+<script>
+    import { Megaphone } from '@lucide/svelte';
+</script>
+
 <main>
     <span class="bigText header">
-        📢 WHAT'S NEW?!
+        <Megaphone size="1em" style="vertical-align: middle;" /> WHAT'S NEW?!
         <a href="https://github.com/daveberrys/DaveWeb/commits/main/frontend/src/components/misc/WhatsNew.svelte">
             Open File History
         </a>
