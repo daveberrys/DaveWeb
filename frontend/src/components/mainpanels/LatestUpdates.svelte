@@ -222,7 +222,8 @@
                 gap: 0.5rem;
                 align-items: center;
                 justify-content: center;
-                font-family: jetbrains !important;
+                font-family: "Fredoka" !important;
+                font-weight: bold;
                 width: 18rem;
                 border-bottom: 2px solid transparent;
 
