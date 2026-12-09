@@ -96,6 +96,8 @@
         </section>
     </section>
 
+    <hr style="width: 100%" />
+
     <section class="about">
         <section>
             <span class="skills">

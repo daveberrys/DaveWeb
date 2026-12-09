@@ -43,6 +43,7 @@
         <img
             src="/assets/images/Daveberry Wave.png"
             alt="Daveberry"
+            class="daveberryIcon"
             width="128"
             height="128"
         />
@@ -64,7 +65,6 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        text-align: center;
 
         border-bottom: 2px solid var(--border);
         background-color: var(--sidebar);
@@ -89,7 +89,17 @@
             .text {
                 display: flex;
                 flex-direction: column;
-                align-items: flex-start;
+                text-align: center;
+
+                @media screen and (min-width: 768px) {
+                    align-items: flex-start;
+                }
+            }
+
+            .daveberryIcon {
+                @media screen and (max-width: 768px) {
+                    display: none;
+                }
             }
         }
 
