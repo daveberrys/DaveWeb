@@ -10,7 +10,7 @@ here's how to use this page and how to commit
     import { Megaphone } from '@lucide/svelte';
 </script>
 
-<main>
+<main class="whatsnew">
     <span class="bigText header">
         <Megaphone size="1em" style="vertical-align: middle;" /> WHAT'S NEW?!
         <a href="https://github.com/daveberrys/DaveWeb/commits/main/frontend/src/components/misc/WhatsNew.svelte">
@@ -29,7 +29,7 @@ here's how to use this page and how to commit
 </main>
 
 <style>
-    main {
+    .whatsnew {
         width: 50rem;
         background-color: var(--sidebar);
         border: 2px solid var(--border);

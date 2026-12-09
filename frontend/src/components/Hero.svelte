@@ -1,7 +1,5 @@
 <script>
-    import Time from "./misc/Time.svelte";
     export let currentPath = "/";
-    export let mobileMode = false;
 
     // SIDEBAR NAVIGATION CODE
     class SidebarLink {
@@ -45,31 +43,21 @@
         <img
             src="/assets/images/Daveberry Wave.png"
             alt="Daveberry"
+            class="daveberryIcon"
             width="128"
             height="128"
         />
-        <span class="mainText">Howdy, I'm Daveberry!</span>
-        <div class="localTime">
-            <span>Local Time: <Time /></span>
+        <div class="text">
+            <span class="mainText">Daveberry</span>
+            <span>software engineer, artist, composing, and ai.</span>
         </div>
-        <span>I'm Daveberry! I'm a teenage self-taught software engineer and also an artist. Check out my contributions!</span>
-        <img
-            src="https://wakatime.com/badge/user/9f7dc743-5120-4844-b311-4d8d62751dcc.svg"
-            alt="wakatimeSpent"
-        />
     </div>
 
-    <div class="bottom">
+    <div class="navigation">
         {#each links as link}
             <a class:active={checkActiveLink(link.href)} href={link.href}>{link.label}</a>
         {/each}
     </div>
-    
-    <div class="mobileHint">
-        <span>ppst: drag to left to fill your screen to the main panel!</span>
-    </div>
-
-    <div style="margin-bottom: 80px;"></div>
 </div>
 
 <style>
@@ -77,43 +65,50 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        text-align: center;
-        overflow-y: auto;
 
-        min-width: 15rem;
-        max-width: 15rem;
-        height: 100vh;
-        padding: 10px;
-
-        border-right: 2px solid var(--border);
+        border-bottom: 2px solid var(--border);
         background-color: var(--sidebar);
-        
+
         .top {
-            margin-top: 2rem;
+            margin: 2rem 0;
             display: flex;
-            flex-direction: column;
             align-items: center;
             gap: 5px;
 
-            .localTime {
-                display: flex;
-                align-items: center;
-                gap: 2px;
-            }
-
             .mainText {
                 color: var(--primary);
-                font-size: 1.5rem;
+                font-size: 5rem;
                 font-weight: bold;
                 font-family: "Fredoka", sans-serif;
+
+                @media screen and (max-width: 768px) {
+                    font-size: 3rem;
+                }
+            }
+
+            .text {
+                display: flex;
+                flex-direction: column;
+                text-align: center;
+
+                @media screen and (min-width: 768px) {
+                    align-items: flex-start;
+                }
+            }
+
+            .daveberryIcon {
+                @media screen and (max-width: 768px) {
+                    display: none;
+                }
             }
         }
 
-        .bottom {
+        .navigation {
             display: flex;
-            flex-direction: column;
             gap: 5px;
-            margin-top: 5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
 
             a {
                 background-color: var(--secondary);
@@ -123,23 +118,12 @@
                 text-decoration: none;
 
                 padding: 0.5rem 1rem;
-                width: 10rem;
                 border-radius: 5px;
-                transition: scale 50ms ease-in-out;
+                transition: transform 200ms ease-in-out;
             } a:hover {
-                scale: 1.05;
+                transform: translateY(-5px);
             } a.active {
                 background-color: var(--primary);
-            }
-        }
-        
-        .mobileHint {
-            display: none;
-            margin-top: 2rem;
-            color: var(--text);
-        } @media screen and (max-width: 768px) {
-            .mobileHint {
-                display: block;
             }
         }
     }

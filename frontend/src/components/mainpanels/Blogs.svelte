@@ -49,6 +49,7 @@
     }
 
     let newsList = [];
+    let newsDates = {};
     let selectedNewsName = null;
 
     let newsHtml = "Select a news from the list to view its content.";
@@ -240,6 +241,7 @@
 
     function setFallbackNewsList() {
         newsList = [];
+        newsDates = {};
     }
 
     function setFallbackNewsContent() {
@@ -270,8 +272,11 @@
             setFallbackNewsList();
             statusMessage = "No news could be loaded right now.";
         } else {
+            newsDates = {};
             const newsNames = news.map(function (item) {
-                return item.file.replace(/\.md$/, '');
+                const newsName = item.file.replace(/\.md$/, '');
+                newsDates[newsName] = item.dateStr;
+                return newsName;
             });
             newsList = sortNewsListHighPriorityFirst(newsNames);
             statusMessage = null;
@@ -380,7 +385,10 @@
                     }}
                     disabled={isLoadingNews === true && selectedNewsName === newsName}
                 >
-                    {newsName}
+                    <b>{newsName}</b>
+                    {#if newsDates[newsName]}
+                        <br/> <span class="newsDate">{newsDates[newsName]}</span>
+                    {/if}
                 </button>
             {/each}
         </section>
@@ -461,15 +469,22 @@
 
                 .newsButton {
                     all: unset;
+                    box-sizing: border-box;
+                    background-color: var(--sidebar);
+                    border: 2px solid var(--border);
+                    padding: 5px 10px;
+                    border-radius: 10px;
                     cursor: pointer;
                     color: var(--text);
                     width: 100%;
-                    padding: 4px 0;
+
+                    .newsDate {
+                        opacity: 0.5;
+                    }
                 }
 
                 .newsButton.selected {
-                    color: var(--primary);
-                    font-weight: bold;
+                    border-color: var(--primary);
                 }
             }
         }

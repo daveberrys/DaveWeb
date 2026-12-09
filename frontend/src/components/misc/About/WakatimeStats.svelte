@@ -48,7 +48,7 @@
           text: lang.text,
           color: lang.color,
           percent: lang.percent,
-        })).filter(lang => !ignoredLanguages.includes(lang.name))
+        })).filter(lang => !ignoredLanguages.includes(lang.name) && /\bhrs?\b/i.test(lang.text))
         
         const shares = topLanguages.map(lang => lang.percent + 0.25);
         const visibleTotal = shares.reduce((sum, share) => sum + share, 0);
