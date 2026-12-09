@@ -40,12 +40,6 @@
 </script>
 
 <div class="main">
-    <div class="navigation">
-        {#each links as link}
-            <a class:active={checkActiveLink(link.href)} href={link.href}>{link.label}</a>
-        {/each}
-    </div>
-
     <div class="top">
         <img
             src="/assets/images/Daveberry Wave.png"
@@ -54,13 +48,16 @@
             height="128"
         />
         <div class="text">
-            <span class="mainText">Howdy, I'm Daveberry!</span>
+            <span class="mainText">Daveberry</span>
+            <span>software engineer, artist, composing, and ai.</span>
             <div class="localTime"><span>Local Time: <Time /></span></div>
-            <img
-                src="https://wakatime.com/badge/user/9f7dc743-5120-4844-b311-4d8d62751dcc.svg"
-                alt="wakatimeSpent"
-            />
         </div>
+    </div>
+
+    <div class="navigation">
+        {#each links as link}
+            <a class:active={checkActiveLink(link.href)} href={link.href}>{link.label}</a>
+        {/each}
     </div>
 </div>
 
@@ -84,13 +81,18 @@
                 display: flex;
                 align-items: center;
                 gap: 2px;
+                opacity: 0.5;
             }
 
             .mainText {
                 color: var(--primary);
-                font-size: 1.5rem;
+                font-size: 5rem;
                 font-weight: bold;
                 font-family: "Fredoka", sans-serif;
+
+                @media screen and (max-width: 768px) {
+                    font-size: 3rem;
+                }
             }
 
             .text {
@@ -103,7 +105,7 @@
         .navigation {
             display: flex;
             gap: 5px;
-            margin-top: 2rem;
+            margin-bottom: 2rem;
             flex-wrap: wrap;
             justify-content: center;
 

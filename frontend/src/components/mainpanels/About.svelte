@@ -132,6 +132,11 @@
 
     <section class="stats">
         <span class="bigText"><ChartLine size="1em" style="vertical-align: middle;" /> Stats</span> <br/>
+        <img
+            src="https://wakatime.com/badge/user/9f7dc743-5120-4844-b311-4d8d62751dcc.svg"
+            alt="wakatimeSpent"
+        />
+
         <section>
             <WakatimeStats/>
         </section>
