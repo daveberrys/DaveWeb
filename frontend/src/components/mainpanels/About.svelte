@@ -2,9 +2,8 @@
     import Discord from '../misc/About/Discord.svelte';
     import FMStatus from '../misc/About/FMStatus.svelte'
     import WakatimeStats from '../misc/About/WakatimeStats.svelte';
-    import { ChartLine, Code, Globe, IdCard, Package, Server, User } from '@lucide/svelte';
-
-    const badgeHTML = `<a href="https://blueson.tech"><img src="http://blueson.tech/assets/images/badge.gif" width="256"></a>`
+    import Time from '../misc/About/Time.svelte';
+    import { ChartLine, Code, Globe, Package, Server } from '@lucide/svelte';
 
     const skillGroup = [
         { group: "Languages", icon: Code, skills: [
@@ -78,6 +77,13 @@
             <span>I like computer that goes beep boop. They're pretty fun to play around.</span>
             <span>I have interests of <b>programming</b>, <b>artistic work</b>, <b>composing</b>, and <b>AI</b>.</span>
             <span>Current dream job is <b>Firefighting</b>, though. I like it.</span>
+
+            <span style="margin-top: 16px;">I use Zed editor, and I mainly use Rust or Python for my go-to language.</span>
+            <span>I use NixOS, with Umbriel and Noctalia for my OS. Been good so far.</span>
+
+            <span style="margin-top: 16px;">Get in contact? Here's my email and discord.</span>
+            <span class="aNoC" onclick={() => copyText("daveberry@blueson.tech")}>daveberry@blueson.tech</span>
+            <span class="aNoC" onclick={() => copyText("thedevdoggo")}>thedevdoggo</span>
         </section>
 
         <section class="showoff">
@@ -85,6 +91,7 @@
             <section>
                 <Discord />
                 <FMStatus />
+                <Time />
             </section>
         </section>
     </section>
@@ -224,7 +231,7 @@
                         display: flex;
                         flex-direction: row;
                         flex-wrap: wrap;
-                        gap: 10px;
+                        gap: 8px;
 
                         .skillItem {
                             display: flex;
@@ -255,6 +262,15 @@
                     gap: 14px;
                 }
                 /*overflow-x: scroll;*/
+            }
+        }
+
+        .aNoC {
+            color: aqua;
+            text-decoration: none;
+
+            &:hover {
+                cursor: pointer;
             }
         }
     }

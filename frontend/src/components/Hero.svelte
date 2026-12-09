@@ -1,5 +1,4 @@
 <script>
-    import Time from "./misc/Time.svelte";
     export let currentPath = "/";
 
     // SIDEBAR NAVIGATION CODE
@@ -50,7 +49,6 @@
         <div class="text">
             <span class="mainText">Daveberry</span>
             <span>software engineer, artist, composing, and ai.</span>
-            <div class="localTime"><span>Local Time: <Time /></span></div>
         </div>
     </div>
 
@@ -76,13 +74,6 @@
             display: flex;
             align-items: center;
             gap: 5px;
-
-            .localTime {
-                display: flex;
-                align-items: center;
-                gap: 2px;
-                opacity: 0.5;
-            }
 
             .mainText {
                 color: var(--primary);

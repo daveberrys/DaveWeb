@@ -31,4 +31,24 @@
     });
 </script>
 
-<span>{currentTime}</span>
+<div class="currentTime">
+    <span>Time zone: <b>{timeZone.replace("_", " ")}</b></span>
+    <span class="time">{currentTime}</span>
+</div>
+
+<style>
+    .currentTime {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        background-color: var(--sidebar);
+		border: 2px solid var(--border);
+		padding: 5px 10px;
+		border-radius: 10px;
+
+		.time {
+		    font-weight: bold;
+			font-size: 1.5rem;
+		}
+    }
+</style>
