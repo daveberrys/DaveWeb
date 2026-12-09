@@ -1,5 +1,7 @@
 <script>
-    import { Link as LinkIcon } from '@lucide/svelte';
+    import { Link as LinkIcon, IdCard } from '@lucide/svelte';
+
+    const badgeHTML = `<a href="https://blueson.tech"><img src="http://blueson.tech/assets/images/badge.gif" width="256"></a>`
 
     class Link {
         constructor(title, url, desc) {
@@ -72,6 +74,23 @@
             {/each}
         </section>
     {/each}
+
+    <hr/>
+
+    <section class="badge">
+        <span class="bigText"><IdCard size="1em" style="vertical-align: middle;" /> Badge</span> <br/>
+        <span class="mediumText"><b>Want to add my badge to your website?</b></span>
+        <span>
+            Click on the button down here! The badge is for HTML so you can put it in your website or markdown file! <br/>
+            This is usually for crediting me, or just having me in your website for special thanks or something.
+        </span>
+        <button onclick={() => copyText(badgeHTML)}>Copy Badge</button>
+
+        <section class="preview">
+            <span class="bigText">Preview</span>
+            {@html badgeHTML}
+        </section>
+    </section>
 </main>
 
 <style>
@@ -128,6 +147,47 @@
                 }
             } .link:hover {
                 border-color: var(--primary);
+            }
+        }
+
+        .badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+
+            .preview {
+                margin-top: 4px;
+                width: fit-content;
+                padding: 8px;
+                background-color: rgba(0, 0, 0, 0.1);
+                border: 2px solid rgba(255, 255, 255, 0.025);
+                border-radius: 8px;
+            }
+        }
+
+        button {
+            all: unset;
+            padding: 0.75rem 1rem;
+            background-color: var(--sidebar);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            color: #fff;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            text-align: center;
+            transition: opacity 150ms ease;
+            width: fit-content;
+            transition: 100ms border-color ease-in-out;
+    
+            &:hover {
+                border-color: var(--primary);
+            }
+    
+            &:disabled {
+                opacity: 0.4;
+                cursor: not-allowed;
             }
         }
     }
