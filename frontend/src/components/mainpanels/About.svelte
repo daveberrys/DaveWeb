@@ -178,7 +178,6 @@
                 display: flex;
                 flex-direction: column;
                 gap: 14px;
-                width: 25rem;
     
                 section {
                     display: flex;
