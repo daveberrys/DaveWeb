@@ -150,6 +150,10 @@
             gap: 14px;
             justify-content: space-between;
 
+            @media screen and (max-width: 768px) {
+                flex-direction: column;
+            }
+
             .info {
                 display: flex;
                 flex-direction: column;

@@ -105,6 +105,8 @@
             display: flex;
             gap: 5px;
             margin-top: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
 
             a {
                 background-color: var(--secondary);
