@@ -1,7 +1,6 @@
 <script>
     import Time from "./misc/Time.svelte";
     export let currentPath = "/";
-    export let mobileMode = false;
 
     // SIDEBAR NAVIGATION CODE
     class SidebarLink {
@@ -117,9 +116,9 @@
 
                 padding: 0.5rem 1rem;
                 border-radius: 5px;
-                transition: scale 50ms ease-in-out;
+                transition: transform 200ms ease-in-out;
             } a:hover {
-                scale: 1.05;
+                transform: translateY(-5px);
             } a.active {
                 background-color: var(--primary);
             }
