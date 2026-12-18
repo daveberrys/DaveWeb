@@ -1,7 +1,27 @@
 # I don't want a programming job.
-**Date**: 1st August 2026
+**Date**: 19th December 2026
 
 ---
+
+Hi, I'm Daveberry. I like computers, hardware and software. But I don't like staring at my screen 16 hours and 5 days writing and looking at code all day. I want to do something actually productive and something actually rewards me instead of typing on my keyboard all day writing code.
+
+## What made me think of this.
+Looking at the current stage of AI and the current stage of the economy. I think I'm safe to say that **I'm not going to ever get a programming job**. I'm not demotivated by AI, and I use AI as a tool in my personal projects (not massive ones like Solar Launcher, SolarLanDroid, and etcetera).
+
+## What jobs I'm chasing for.
+This might be out of the odinary, but I'm taking either **Police Officer** or **Firefighting** as my job. They're both my dream job, and the job I've ever wanted as a kid, and to this day. It may be high stakes, but I like it better than programming.
+
+## Where will programming go?
+It'll stay forever. My personal projects, my massive projects, and projects that are just random. Any projects. As long as I can maintain a *"good enough"* job, and also do my work as a open-source contributor and programmer online, I'm happy.
+
+I want my future kids to think that I'm crazy for picking a high stakes job and also a programmer at the same time. I want them to not be full-time programmers, but I want them to be something that actually makes sense, something that rewards you, and something that is fun instead of sitting at a desk 16/5.
+
+---
+
+<details>
+    <summary>Old blog, click here to see.</summary>
+
+# **Old Blog Date** -> 1st August 2026
 
 I said it. I don't want a programming job. I'll be sharing why I don't want a programming job.
 
