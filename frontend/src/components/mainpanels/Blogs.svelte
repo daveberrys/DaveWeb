@@ -545,6 +545,37 @@
             :global(tbody tr:hover) {
                 background-color: rgba(0, 139, 255, 0.08);
             }
+
+            :global(code), :global(pre) {
+                background-color: rgba(255, 255, 255, 0.025);
+                padding: 0.25rem;
+                border-radius: 6px;
+
+                :global(code) {
+                    background-color: transparent;
+                    padding: 0rem;
+                }
+            }
+
+            :global(blockquote) {
+                border-left: 2px solid rgba(255, 255, 255, 0.5);
+                padding-left: 12px;
+                display: flex;
+                flex-direction: column;
+                transform: translateX(-24px);
+
+                :global(.big) {
+                    font-size: 2rem;
+                }
+
+                &:global(.note) {
+                    --color: rgba(0, 200, 200, 1);
+                    border-color: var(--color);
+                    :global(.big) {
+                        color: var(--color);
+                    }
+                }
+            }
         }
     }
 
