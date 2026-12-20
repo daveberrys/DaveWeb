@@ -24,7 +24,7 @@ However, Ladybird has.. a interesting UI. I wouldn't say it's my least favourite
 Almost. Right now, I'm switching between Elaris and Zen. Elaris has buggy features (mainy from Ladybird's engine) and I'm currently using Zen for most tasks. But if Ladybird's engine fixes every issue I've had, then I would gladly switch to it right now.
 
 # Am I biased?
-**No**. While I am a tester for Elaris, that doesn't change the rating at all. I always like to keep thing balance and would gladly talk about the negatives about every app that I use, even though I have a crutial role for it.
+**No**. While I am a tester for Elaris, that doesn't change the rating at all. I always like to keep things balanced and would gladly talk about the negatives about every app that I use, even though I have a crutial role for it.
 
 # Is Ladybird and Elaris worth checking out?
 Absolutely! If I had the money to support both, I definetly would. But I'm a broke boy making open source app that people will hopefully hire me. If you're tired of the current stage of chromium slop, hop on over to the modern, new and breaking chain!
